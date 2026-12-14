@@ -91,3 +91,7 @@ Abhijit Rajendra Thombare
 B.Tech Computer Science Engineering
 
 GitHub: https://github.com/abhijit075
+
+# ecommerce-sales-analysis
+Analyze e-commerce sales data to identify sales trends, customer purchasing patterns, product performance, and business insights using Python.
+
