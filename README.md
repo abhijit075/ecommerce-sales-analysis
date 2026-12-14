@@ -1,45 +1,73 @@
-
 # E-Commerce Sales Data Analysis
 
 ## Project Overview
 
-This project analyzes an online retail transactional dataset
-to understand sales performance, customer purchasing behavior,
-product performance, and geographical sales trends.
+An end-to-end data analytics project that explores e-commerce transactions to identify sales trends, product performance, customer purchasing behaviour, and geographical revenue patterns.
 
-The project uses Python and SQL to extract meaningful business
-insights from real-world e-commerce data.
+Developed using Python, Pandas, SQL and SQLite.
 
-## Objectives
+## Dashboard Preview
 
-- Analyze overall sales performance.
-- Identify monthly revenue trends.
-- Find top-performing products.
-- Analyze customer purchasing behavior.
-- Perform RFM customer segmentation.
-- Analyze country-wise revenue.
-- Generate business insights through visualizations.
+![E-Commerce Sales Dashboard](visualizations/ecommerce_dashboard.png)
 
-## Technology Stack
+## Key Performance Indicators
+
+| Metric | Value |
+|---|---:|
+| Total Revenue | £10,642,110.80 |
+| Total Orders | 19,960 |
+| Products Sold | 5,572,420 |
+| Identified Customers | 4,338 |
+| Average Order Value | £533.17 |
+| Repeat Purchase Rate | 65.58% |
+
+## Key Business Insights
+
+- The United Kingdom contributed approximately 84.59% of total revenue.
+- November 2011 recorded the highest monthly revenue.
+- Repeat customers represented approximately 65.58% of identified customers.
+- RFM analysis identified Champions, Loyal Customers, Potential Loyalists, At Risk and Others segments.
+- Product-level analysis identified the highest revenue-generating products.
+
+## Technologies Used
 
 - Python
 - Pandas
 - NumPy
 - Matplotlib
 - Seaborn
-- SQLite
 - SQL
+- SQLite
 - Google Colab
+
+## Project Structure
+
+```text
+ecommerce-sales-analysis/
+├── data/
+│   └── cleaned_sales.csv
+├── notebooks/
+│   └── ecommerce_analysis.ipynb
+├── database/
+│   └── ecommerce.db
+├── visualizations/
+│   └── ecommerce_dashboard.png
+├── reports/
+│   └── business_insights.md
+├── README.md
+└── requirements.txt
+```
 
 ## Project Workflow
 
-1. Dataset Collection
-2. Data Cleaning and Preprocessing
+1. Dataset collection
+2. Data cleaning and preprocessing
 3. Exploratory Data Analysis
-4. Sales Performance Analysis
-5. Customer Analytics using RFM
-6. SQL-Based Business Analysis
-7. Dashboard and Business Insights
+4. Sales performance analysis
+5. Customer analytics using RFM
+6. SQL-based business analysis
+7. Dashboard development
+8. Business insights and recommendations
 
 ## Dataset
 
@@ -49,40 +77,30 @@ Dataset: Online Retail
 
 https://archive.ics.uci.edu/dataset/352/online+retail
 
-The dataset contains transactional records from a UK-based
-online retailer.
+## Business Insights Report
 
-## Key Analysis
-
-- Total revenue and order analysis
-- Monthly sales trends
-- Product revenue analysis
-- Customer segmentation
-- Repeat customer analysis
-- Country-wise sales analysis
-- SQL-based business queries
-
-## Project Structure
-
-ecommerce-sales-analysis/
-|
-|-- data/
-|-- notebooks/
-|-- database/
-|-- visualizations/
-|-- reports/
-|-- README.md
-|-- requirements.txt
+See [Business Insights Report](reports/business_insights.md).
 
 ## Installation
 
 Clone the repository:
 
-git clone https://github.com/YOUR_USERNAME/ecommerce-sales-analysis.git
+```bash
+git clone https://github.com/abhijit075/ecommerce-sales-analysis.git
+cd ecommerce-sales-analysis
+```
 
 Install dependencies:
 
+```bash
 pip install -r requirements.txt
+```
+
+Open the Jupyter notebook:
+
+```bash
+jupyter notebook notebooks/ecommerce_analysis.ipynb
+```
 
 ## Author
 
@@ -91,7 +109,3 @@ Abhijit Rajendra Thombare
 B.Tech Computer Science Engineering
 
 GitHub: https://github.com/abhijit075
-
-# ecommerce-sales-analysis
-Analyze e-commerce sales data to identify sales trends, customer purchasing patterns, product performance, and business insights using Python.
-
