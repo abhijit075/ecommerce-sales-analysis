@@ -2,147 +2,98 @@
 
 ## 1. Introduction
 
-This report presents the findings from an analysis of the Online Retail transactional dataset. The objective is to understand sales performance, product revenue, customer purchasing behaviour and geographical sales distribution.
+This report summarizes the verified findings from the UCI Online Retail transactional dataset (`2010-12-01` to `2011-12-09`), analyzed using Python, Pandas, NumPy, Matplotlib, Seaborn, and SQLite (SQL). All sales figures below are reported on a **Gross Sales Revenue** basis after removing duplicates, `C`-prefixed cancellations, non-positive quantities/unit prices, missing descriptions, and the two cancelled bulk orders (`541431` and `581483`).
 
-The analysis was performed using Python, Pandas, Matplotlib, Seaborn, SQLite and SQL.
+---
 
 ## 2. Overall Sales Performance
 
-The cleaned dataset contains 524,878 transactions.
+The cleaned dataset contains **524,876** valid positive transaction lines across **9** base columns:
 
-Key performance indicators:
+- **Gross Sales Revenue:** £10,396,457.60
+- **Total Orders:** 19,958
+- **Total Units Across Valid Sales Lines:** 5,417,210
+- **Unique Identified Customers:** 4,337
+- **Average Order Value (AOV):** £520.92
 
-- Total Revenue: £10,642,110.80
-- Total Orders: 19,960
-- Products Sold: 5,572,420
-- Unique Identified Customers: 4,338
-- Average Order Value: £533.17
+**Business Insight:**  
+The business generated **£10.40 million** in Gross Sales Revenue across **19,958** orders (`£520.92` AOV). Because remaining customer returns/credit lines outside cancelled bulk orders `541431` and `581483` are excluded as rows rather than netted off, Gross Sales Revenue (`£10,396,457.60`) differs from raw net revenue (`£9,747,747.93`).
 
-**Business Insight:**
+---
 
-The business generated more than £10.64 million in revenue across 19,960 orders. The average order value was £533.17, indicating the average revenue generated per invoice.
+## 3. Monthly Revenue & Hourly Patterns
 
-## 3. Monthly Revenue Analysis
+- **Highest Revenue Month:** November 2011 (**£1,503,866.78**)
+- **Partial Final Month:** December 2011 (**£469,320.73**, covering 1–9 December 2011 only)
+- **Highest Revenue Hour:** 12:00 PM (**£1,439,324.66**)
 
-November 2011 recorded the highest monthly revenue.
+**Business Insight:**  
+Monthly revenue accelerates sharply from September (`£1,056,435.19`) and October (`£1,151,263.73`) into a **November 2011** peak (`£1,503,866.78`). Intraday revenue peaks at **12:00 PM** (measured by gross sales revenue rather than transaction volume). Because December 2011 ends on 9 December, its partial total should not be compared directly with complete months.
 
-- Highest Revenue Month: November 2011
-- Revenue: £1,503,866.78
+---
 
-**Business Insight:**
+## 4. Merchandise Product Performance
 
-Revenue increased significantly during September, October and November 2011. November was the strongest month in the available dataset.
+After excluding non-merchandise `StockCode`s (`POST`, `DOT`, `M`, `m`, `AMAZONFEE`, `BANK CHARGES`, `CRUK`, `B`, `C2`, `D`, `S`, and `gift_*` vouchers) and grouping by both `StockCode` and `Description` consistently across Pandas and SQL, the top merchandise products by revenue are:
 
-The business could investigate seasonal demand and promotional activities to understand the reasons behind this increase.
+1. `22423` – **REGENCY CAKESTAND 3 TIER**: £174,156.54
+2. `85123A` – **WHITE HANGING HEART T-LIGHT HOLDER**: £104,284.24
+3. `47566` – **PARTY BUNTING**: £99,445.23
+4. `85099B` – **JUMBO BAG RED RETROSPOT**: £94,159.81
+5. `23084` – **RABBIT NIGHT LIGHT**: £66,870.03
 
-## 4. Product Performance Analysis
+**Business Insight:**  
+Separating non-merchandise entries from `df_clean` prevents postage and manual fee lines from obscuring real merchandise leaders. `REGENCY CAKESTAND 3 TIER` (`22423`) is the top merchandise product by revenue, though revenue rankings reflect monetary value rather than unit popularity.
 
-Top revenue-generating products included:
+---
 
-1. DOTCOM POSTAGE – £206,248.77
-2. REGENCY CAKESTAND 3 TIER – £174,156.54
-3. PAPER CRAFT, LITTLE BIRDIE – £168,469.60
-4. WHITE HANGING HEART T-LIGHT HOLDER – £106,236.72
-5. PARTY BUNTING – £99,445.23
+## 5. Geographical Sales Distribution
 
-**Business Insight:**
+- **Highest-Revenue Country:** United Kingdom (**£8,756,090.89**, **84.22%** of Gross Sales Revenue)
+- **Top International Markets:** Netherlands (`£285,446.34`), EIRE (`£283,140.52`), Germany (`£228,678.40`), France (`£209,625.37`), and Australia (`£138,453.81`).
 
-DOTCOM POSTAGE generated the highest recorded revenue. Since this is a postage-related item, merchandise performance should also be evaluated separately.
+**Business Insight:**  
+Revenue is heavily concentrated in the United Kingdom (`84.22%`), while European export markets (`Netherlands`, `EIRE`, `Germany`, `France`) represent the strongest international growth base.
 
-REGENCY CAKESTAND 3 TIER and PAPER CRAFT, LITTLE BIRDIE were among the leading merchandise products by revenue.
+---
 
-The business can use product-level revenue analysis to support inventory and product promotion decisions.
+## 6. Customer Analytics & Repeat Purchase Behaviour
 
-## 5. Geographical Sales Analysis
+Excluding `132,186` transactions with missing `CustomerID` leaves **392,690** rows across **4,337** identified customers (**£8,641,555.69**, or `83.12%` of Gross Sales Revenue):
 
-The United Kingdom was the highest revenue-generating country.
+- **Repeat Customers (>1 distinct invoice):** 2,844
+- **One-Time Customers (1 distinct invoice):** 1,493
+- **Repeat Purchase Rate:** **65.58%**
 
-- United Kingdom Revenue: £9,001,744.09
-- Percentage of Total Revenue: Approximately 84.59%
+**Business Insight:**  
+Nearly two-thirds (`65.58%`) of identified customers placed more than one order, demonstrating strong repeat engagement among tracked accounts.
 
-Other important markets included:
-
-- Netherlands
-- EIRE
-- Germany
-- France
-- Australia
-
-**Business Insight:**
-
-The business depends heavily on the United Kingdom market.
-
-The company could explore opportunities to expand its customer base in other countries, particularly markets already generating significant revenue.
-
-## 6. Customer Behaviour Analysis
-
-The customer analysis identified:
-
-- Total Identified Customers: 4,338
-- Repeat Customers: 2,845
-- One-Time Customers: 1,493
-- Repeat Purchase Rate: 65.58%
-
-**Business Insight:**
-
-Approximately 65.58% of identified customers placed more than one order.
-
-This indicates that repeat purchasing is an important part of the business.
-
-The company could introduce loyalty programs, personalized promotions and targeted campaigns to encourage additional purchases from one-time customers.
+---
 
 ## 7. RFM Customer Segmentation
 
-RFM analysis was performed using:
+Using quintile-based scoring for Recency and Monetary and fixed invoice-count thresholds (`1`, `2`, `3`, `4–5`, `6+`) for Frequency:
 
-- Recency: How recently a customer purchased.
-- Frequency: How often a customer purchased.
-- Monetary: How much revenue a customer generated.
+| Segment | Customers | Customer Share | Revenue | Revenue Share |
+|---|---:|---:|---:|---:|
+| **Champions** | 906 | 20.89% | £5,662,448.74 | 65.53% |
+| **Loyal Customers** | 385 | 8.88% | £833,949.17 | 9.65% |
+| **Potential Loyalists** | 479 | 11.04% | £410,744.43 | 4.75% |
+| **At Risk** | 396 | 9.13% | £663,701.70 | 7.68% |
+| **Others** | 2,171 | 50.06% | £1,070,711.65 | 12.39% |
+| **Total** | **4,337** | **100.00%** | **£8,641,555.69** | **100.00%** |
 
-Customers were divided into five segments:
+**Business Insight:**  
+- **Champions** (`20.89%` of identified customers) generate **`65.53%` (`£5,662,448.74`)** of identified-customer revenue.
+- **At Risk** (`396` customers, `£663,701.70`) previously ordered 3+ times (`F >= 3`) but have lapsed recently (`R <= 2`).
+- **Others** (`2,171` customers, `50.06%`) is the largest customer group as a residual default category (primarily lower-frequency/one-time buyers) rather than a single behavioral segment.
 
-- Champions
-- Loyal Customers
-- Potential Loyalists
-- At Risk
-- Others
+---
 
-The largest segment was Others, containing 1,750 customers.
+## 8. Recommendations
 
-**Business Insight:**
-
-The Champions and Loyal Customers segments represent valuable customers who can be targeted with loyalty rewards and personalized offers.
-
-Customers in the At Risk segment could receive re-engagement campaigns.
-
-The Others segment can be investigated further to identify opportunities for customer retention and conversion.
-
-## 8. Business Recommendations
-
-Based on the analysis, the following recommendations are proposed:
-
-1. **Customer Retention:** Introduce loyalty programs to encourage repeat purchases.
-2. **Customer Re-engagement:** Target one-time and inactive customers through personalized offers.
-3. **Product Management:** Monitor high-revenue merchandise products and maintain appropriate inventory.
-4. **Market Expansion:** Explore opportunities in countries outside the United Kingdom.
-5. **Seasonal Planning:** Investigate the November revenue increase and plan future seasonal campaigns.
-6. **Customer Segmentation:** Use RFM segments to develop targeted marketing strategies.
-
-## 9. Conclusion
-
-The analysis demonstrates how Python and SQL can be used to examine e-commerce transactions and identify meaningful business patterns.
-
-The project covers sales performance, monthly revenue trends, product analysis, geographical performance, customer purchasing behaviour and RFM segmentation.
-
-These findings can help businesses make more informed decisions regarding customer retention, product management and market expansion.
-
-## 10. Tools and Technologies
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- SQLite
-- SQL
-- Google Colab
+1. **Retain Champions & Loyal Customers:** Prioritize retention perks, account management, and early-access seasonal campaigns for the `1,291` Champions and Loyal Customers driving `75.18%` of identified-customer revenue.
+2. **Win Back At Risk Buyers:** Launch targeted re-engagement outreach to the `396` At Risk accounts (`£663,701.70` historical spend).
+3. **Nurture Potential Loyalists:** Use follow-up offers and cross-sell recommendations to move the `479` Potential Loyalists into Loyal/Champion tiers.
+4. **Plan Inventory Around Q4 Peaks:** Align stock and fulfillment capacity for high-revenue merchandise items ahead of September–November demand peaks.
+5. **Expand European Wholesale Markets:** Build on existing traction in the Netherlands, EIRE, Germany, and France to diversify beyond the UK's `84.22%` revenue share.
